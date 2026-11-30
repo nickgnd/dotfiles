@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+
+set -o errexit
+set -o nounset
+set -o pipefail
+
+git remote prune origin
+git worktree prune
+
+current=$(git rev-parse --show-toplevel)
+
+for branch in $(git for-each-ref --format='%(refname:short) %(upstream:track)' refs/heads | awk '$2 == "[gone]" { print $1 }'); do
+  worktree=$(git worktree list --porcelain | awk -v ref="branch refs/heads/$branch" '/^worktree / { path = substr($0, 10) } $0 == ref { print path }')
+
+  if [[ -n $worktree ]]; then
+    if [[ $worktree == "$current" ]]; then
+      echo "Skipping $branch: it is open in the current worktree"
+      continue
+    fi
+    git worktree remove "$worktree" || continue
+  fi
+
+  git branch -D "$branch"
+done

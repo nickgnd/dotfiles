@@ -6,13 +6,6 @@
   personal = "config user.email 'nicolo.gnudi@gmail.com'"
   work = "config user.email 'nicolo@workera.ai'"
   pushup = "!git push --set-upstream origin $(git symbolic-ref --short HEAD)"
-  housekeep = "!f(){\
-                git remote prune origin; \
-                git branch -vv \
-                | grep 'origin/.*: gone]' \
-                | awk '{print $1}' \
-                | xargs git branch -D;\
-              }; f"
   update = "!git fetch && git pull && git housekeep"
   delete-fzf = "!f(){\
     git branch --no-color --sort=-committerdate --format='%(refname:short)' \
