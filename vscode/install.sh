@@ -17,8 +17,7 @@ code --install-extension karunamurti.haml
 code --install-extension Shopify.ruby-lsp
 code --install-extension redhat.vscode-yaml
 code --install-extension sleistner.vscode-fileutils
-# code --install-extension jakebecker.elixir-ls
-code --install-extension elixir-tools.elixir-tools
+code --install-extension ExpertLSP.expert
 code --install-extension phoenixframework.phoenix
 code --install-extension ziglang.vscode-zig
 code --install-extension davidanson.vscode-markdownlint
