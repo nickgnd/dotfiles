@@ -1,3 +1,7 @@
+# The following lines were added by Docker Desktop to add commands to your PATH.
+fish_add_path -aP $HOME/.docker/bin
+# End of Docker Desktop section.
+
 # Don't show greeting message
 set -U fish_greeting
 
